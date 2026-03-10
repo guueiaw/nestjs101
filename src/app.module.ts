@@ -6,6 +6,7 @@ import { ProductsModule } from './modules/products/products.module';
 import configuration from './config/configuration';
 import { UsersModule } from './modules/users/users.module';
 import { SupabaseModule } from './supabase/supabase.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { SupabaseModule } from './supabase/supabase.module';
     SupabaseModule,
     UsersModule,
     ProductsModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
