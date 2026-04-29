@@ -1,9 +1,11 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Version, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Version, HttpCode, UseGuards } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { ParseIdPipe } from 'src/common/pipes/parse-id/parse-id.pipe';
-import { UserId } from 'src/common/decorator/users/users.decorator';
+import { ParseIdPipe } from '../../common/pipes/parse-id/parse-id.pipe';
+import { AuthGuard } from '../../common/guard/auth/auth.guard';
+import { CurrentUser } from '../../common/decorator/users/current-user.decorator';
+import type { JwtUserPayload } from '../../common/types/jwt-user-payload';
 
 @Controller('users')
 export class UsersController {
@@ -22,10 +24,17 @@ export class UsersController {
     return this.usersService.findAll();
   }
 
+  @Get('me')
+  @Version('1')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  getProfileV1(@CurrentUser() user: JwtUserPayload) {
+    return user;
+  }
+
   @Get(':id')
   @Version('1')
-  findOneV1(@Param('id', ParseIdPipe) id: number, @UserId() userId: string) {
-    console.log(`UserID from header: ${userId}`);
+  findOneV1(@Param('id', ParseIdPipe) id: number) {
     return this.usersService.findOne(id);
   }
 

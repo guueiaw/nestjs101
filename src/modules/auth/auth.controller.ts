@@ -1,6 +1,8 @@
 import { Controller, Post, Body, Version} from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { CreateAuthDto } from './dto/create-auth.dto';
+import { LoginAuthDto } from './dto/login-auth.dto';
+import { RefreshAuthDto } from './dto/refresh-auth.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -14,14 +16,14 @@ export class AuthController {
 
   @Post('login')
   @Version('1')
-  loginV1(@Body() createAuthDto: CreateAuthDto) {
-    return this.authService.login(createAuthDto);
+  loginV1(@Body() loginAuthDto: LoginAuthDto) {
+    return this.authService.login(loginAuthDto);
   }
 
   @Post('refresh')
   @Version('1')
-  refreshV1(@Body() createAuthDto: CreateAuthDto) {
-    return this.authService.refresh(createAuthDto);
+  refreshV1(@Body() refreshAuthDto: RefreshAuthDto) {
+    return this.authService.refresh(refreshAuthDto);
   }
 
   // @Post()

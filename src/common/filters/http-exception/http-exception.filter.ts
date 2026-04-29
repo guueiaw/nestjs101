@@ -16,14 +16,32 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     const message =
       exception instanceof HttpException
-        ? exception.message
+        ? this.resolveExceptionMessage(exception)
         : 'Internal server error';
 
-    response.status(status).json({
+    response.status(status).send({
       success: false,
       statusCode: status,
       path: request.url,
       message,
     });
+  }
+
+  private resolveExceptionMessage(exception: HttpException): string | string[] {
+    const exceptionResponse = exception.getResponse();
+
+    if (typeof exceptionResponse === 'string') {
+      return exceptionResponse;
+    }
+
+    if (
+      typeof exceptionResponse === 'object' &&
+      exceptionResponse !== null &&
+      'message' in exceptionResponse
+    ) {
+      return exceptionResponse.message as string | string[];
+    }
+
+    return exception.message;
   }
 }
