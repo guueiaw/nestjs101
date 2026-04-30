@@ -6,6 +6,7 @@ import { ParseIdPipe } from '../../common/pipes/parse-id/parse-id.pipe';
 import { AuthGuard } from '../../common/guard/auth/auth.guard';
 import { CurrentUser } from '../../common/decorator/users/current-user.decorator';
 import type { JwtUserPayload } from '../../common/types/jwt-user-payload';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('users')
 export class UsersController {
@@ -27,6 +28,7 @@ export class UsersController {
   @Get('me')
   @Version('1')
   @UseGuards(AuthGuard)
+  @ApiBearerAuth('access-token')
   @HttpCode(200)
   getProfileV1(@CurrentUser() user: JwtUserPayload) {
     return user;

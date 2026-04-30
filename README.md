@@ -44,6 +44,21 @@ $ yarn run start:dev
 $ yarn run start:prod
 ```
 
+## Run with Docker
+
+```bash
+# production
+docker compose up --build
+
+# development (hot reload)
+docker compose --profile dev up --build app-dev
+
+# stop containers
+docker compose down
+```
+
+The app will be available at `http://localhost:3000`.
+
 ## Run tests
 
 ```bash

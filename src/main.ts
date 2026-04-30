@@ -15,6 +15,14 @@ async function bootstrap() {
   const config = new DocumentBuilder()
     .setTitle('NestJS 101')
     .setDescription('The NestJS 101 API description')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'access-token',
+    )
     .setVersion('1.0')
     .build();
 
@@ -31,7 +39,7 @@ async function bootstrap() {
   app.useGlobalFilters(new HttpExceptionFilter());
 
   //app listen port
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
   console.log(app.getHttpAdapter().getInstance().printRoutes?.());
 }
 bootstrap();

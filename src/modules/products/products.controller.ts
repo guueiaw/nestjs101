@@ -1,13 +1,15 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Version, HttpCode, Query, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Version, HttpCode, UseGuards, UseInterceptors } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { AuthGuard } from 'src/common/guard/auth/auth.guard';
 import { ResponseInterceptor } from 'src/common/interceptors/response.interceptor';
 import { ParseIdPipe } from 'src/common/pipes/parse-id/parse-id.pipe';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('products')
 @UseGuards(AuthGuard)
+@ApiBearerAuth('access-token')
 @UseInterceptors(ResponseInterceptor)
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}

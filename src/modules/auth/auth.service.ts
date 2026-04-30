@@ -111,6 +111,19 @@ export class AuthService {
     });
 
     if (signInResult.error) {
+      const authErrorMessage = signInResult.error.message.toLowerCase();
+
+      if (authErrorMessage.includes('email not confirmed')) {
+        throw new UnauthorizedException('Email not confirmed. Please verify your email before login.');
+      }
+
+      if (authErrorMessage.includes('rate limit') || authErrorMessage.includes('too many requests')) {
+        throw new HttpException(
+          'Too many login attempts. Please wait a moment and try again.',
+          HttpStatus.TOO_MANY_REQUESTS,
+        );
+      }
+
       throw new UnauthorizedException('Invalid credentials');
     }
 
